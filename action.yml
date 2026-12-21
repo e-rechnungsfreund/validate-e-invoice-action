@@ -1,0 +1,76 @@
+name: "E-Rechnung prüfen – Validate e-invoice"
+description: "Validate ZUGFeRD, Factur-X and XRechnung files (EN 16931) via the public API; job summary with rule links."
+author: "E-Rechnungsfreund"
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  files:
+    description: "Files to validate: path or glob relative to the workspace, one per line (e.g. 'invoices/**/*.xml')."
+    required: true
+  api-key:
+    description: "API key of your account. Pass it from a repository secret (e.g. secrets.E_INVOICE_API_KEY), never as plain text. Test keys (prefix erf_test_) work too."
+    required: true
+  base-url:
+    description: "Address of the application."
+    required: false
+    default: "https://www.e-rechnungsfreund.de"
+  fail-on:
+    description: "Fail the step on 'error' (invalid files) or already on 'warning'."
+    required: false
+    default: "error"
+  timeout:
+    description: "Seconds to wait for the result of one file (1-600)."
+    required: false
+    default: "120"
+  max-files:
+    description: "Stop before sending if more files match (1-1000). Every file counts towards the validation quota."
+    required: false
+    default: "100"
+  language:
+    description: "Language of the linked rule pages: 'en' or 'de'."
+    required: false
+    default: "en"
+
+outputs:
+  files:
+    description: "Number of files sent."
+    value: ${{ steps.validate.outputs.files }}
+  invalid:
+    description: "Number of files that are invalid or could not be checked."
+    value: ${{ steps.validate.outputs.invalid }}
+  errors:
+    description: "Number of error findings."
+    value: ${{ steps.validate.outputs.errors }}
+  warnings:
+    description: "Number of warning findings."
+    value: ${{ steps.validate.outputs.warnings }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: validate
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_API_KEY: ${{ inputs.api-key }}
+        INPUT_BASE_URL: ${{ inputs.base-url }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+        INPUT_MAX_FILES: ${{ inputs.max-files }}
+        INPUT_LANGUAGE: ${{ inputs.language }}
+      run: |
+        PYTHON=""
+        for candidate in python python3; do
+          if command -v "$candidate" >/dev/null 2>&1 \
+            && "$candidate" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' >/dev/null 2>&1; then
+            PYTHON="$candidate"
+            break
+          fi
+        done
+        if [ -z "$PYTHON" ]; then
+          echo "::error::Python 3.8 or newer not found (looked for python and python3)."
+          exit 2
+        fi
+        "$PYTHON" "$GITHUB_ACTION_PATH/validate.py"
