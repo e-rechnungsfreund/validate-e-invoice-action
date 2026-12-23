@@ -8,7 +8,8 @@ change checked against the official rules.
 
 Each file is sent to the public API of E-Rechnungsfreund (`POST /api/v1/validate/`). The step writes a job summary with one
 table per file: rule ID (linked to the rule page with explanation), severity and message. Findings also appear as
-annotations on the file.
+annotations on the file. Messages are the original texts of the validators; for the German XRechnung rules (e.g.
+`BR-DE-…`) they are in German.
 
 ## Usage
 
@@ -86,7 +87,9 @@ library only, nothing is installed. Other runners need `bash` and Python 3.8 or 
 ## Data
 
 The files are sent to the application at `base-url` for validation. What happens with uploaded files is described in
-the [privacy policy](https://www.e-rechnungsfreund.de/en/privacy/?mtm_campaign=entwickler-github-action).
+the [privacy policy](https://www.e-rechnungsfreund.de/en/privacy/?mtm_campaign=entwickler-github-action). The
+[terms and conditions](https://www.e-rechnungsfreund.de/en/terms-and-conditions/?mtm_campaign=entwickler-github-action) apply to
+the use of the API.
 
 ## License
 
