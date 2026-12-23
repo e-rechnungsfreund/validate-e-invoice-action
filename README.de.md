@@ -8,7 +8,8 @@ wenn Sie E-Rechnungen selbst erzeugen, z. B. mit horstoeko/zugferd, Mustang, nod
 
 Jede Datei geht an die öffentliche API von E-Rechnungsfreund (`POST /api/v1/validate/`). Der Schritt schreibt eine
 Job-Zusammenfassung mit einer Tabelle je Datei: Regel-ID (verlinkt auf die Prüfregel-Seite mit Erklärung),
-Schweregrad und Meldung. Die Meldungen erscheinen zusätzlich als Anmerkungen an der Datei.
+Schweregrad und Meldung. Die Meldungen erscheinen zusätzlich als Anmerkungen an der Datei. Es sind die
+Originaltexte der Prüfer, je nach Regel auf Deutsch oder Englisch.
 
 ## Verwendung
 
@@ -87,7 +88,8 @@ die Standardbibliothek, es wird nichts installiert. Andere Runner brauchen `bash
 ## Daten
 
 Die Dateien gehen zur Prüfung an die Anwendung unter `base-url`. Was mit hochgeladenen Dateien geschieht, beschreibt
-die [Datenschutzerklärung](https://www.e-rechnungsfreund.de/de/privacy/?mtm_campaign=entwickler-github-action).
+die [Datenschutzerklärung](https://www.e-rechnungsfreund.de/de/privacy/?mtm_campaign=entwickler-github-action). Für die
+Nutzung der API gelten die [AGB](https://www.e-rechnungsfreund.de/de/terms-and-conditions/?mtm_campaign=entwickler-github-action).
 
 ## Lizenz
 
